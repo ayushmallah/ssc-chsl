@@ -109,6 +109,22 @@
 
     .q-body { flex: 1; padding: 24px; overflow-y: auto; font-size: 15px; line-height: 1.6; }
     .q-text { margin-bottom: 20px; font-weight: 500; white-space: pre-wrap; }
+    .q-img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .opt-img {
+      display: block;
+      max-width: 220px;
+      max-height: 120px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
     .options { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
     .opt-label {
       display: flex;
@@ -361,68 +377,1132 @@
   </div>
 
   <script>
-    // =========================================================================
-    //  STEP 1: ADD YOUR QUESTIONS & OPTIONS BELOW THIS LINE
-    //  - Each section automatically gets a 12-minute timer.
-    //  - "answer" is the index of the correct option: 0 = A, 1 = B, 2 = C, 3 = D
-    //  - Copy/paste the { q, options, answer } block for more questions!
-    // =========================================================================
     const SECTION_TIME_MINUTES = 12;
 
+    // AUTO_DATA_START
     const examData = [
+  {
+    "name": "General Intelligence",
+    "questions": [
       {
-        name: "General Intelligence",
-        questions: [
-          {
-            q: "Find the next number in the series: 2, 6, 12, 20, 30, ?",
-            options: ["40", "42", "44", "48"],
-            answer: 1
-          },
-          {
-            q: "If CAT is coded as 3120, how is DOG coded?",
-            options: ["4157", "4156", "4147", "4167"],
-            answer: 0
-          }
-          // Add more General Intelligence questions here...
-        ]
+        "q": "Q1.",
+        "qImage": "images/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
       },
       {
-        name: "General Awareness",
-        questions: [
-          {
-            q: "Who is known as the Father of the Indian Constitution?",
-            options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Dr. B. R. Ambedkar", "Sardar Patel"],
-            answer: 2
-          }
-          // Add more General Awareness questions here...
-        ]
+        "q": "Q2.",
+        "qImage": "images/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
       },
       {
-        name: "Quantitative Aptitude",
-        questions: [
-          {
-            q: "If 25% of a number is 45, what is the number?",
-            options: ["160", "175", "180", "200"],
-            answer: 2
-          }
-          // Add more Quantitative Aptitude questions here...
-        ]
+        "q": "Q3.",
+        "qImage": "images/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
       },
       {
-        name: "English Comprehension",
-        questions: [
-          {
-            q: "Choose the synonym of 'ABUNDANT':",
-            options: ["Scarce", "Plentiful", "Tiny", "Rare"],
-            answer: 1
-          }
-          // Add more English Comprehension questions here...
-        ]
+        "q": "Q4.",
+        "qImage": "images/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q5.",
+        "qImage": "images/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q6.",
+        "qImage": "images/q6.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q7.",
+        "qImage": "images/q7.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q8.",
+        "qImage": "images/q8.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q9.",
+        "qImage": "images/q9.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q10.",
+        "qImage": "images/q10.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q11.",
+        "qImage": "images/q11.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q12.",
+        "qImage": "images/q12.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q13.",
+        "qImage": "images/q13.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q14.",
+        "qImage": "images/q14.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q15.",
+        "qImage": "images/q15.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q16.",
+        "qImage": "images/q16.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q17.",
+        "qImage": "images/q17.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q18.",
+        "qImage": "images/q18.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q19.",
+        "qImage": "images/q19.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q20.",
+        "qImage": "images/q20.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q21.",
+        "qImage": "images/q21.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q22.",
+        "qImage": "images/q22.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q23.",
+        "qImage": "images/q23.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q24.",
+        "qImage": "images/q24.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q25.",
+        "qImage": "images/q25.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
       }
-    ];
-    // =========================================================================
-    //  END OF QUESTION BANK
-    // =========================================================================
+    ]
+  },
+  {
+    "name": "General Awareness",
+    "questions": [
+      {
+        "q": "Q26.",
+        "qImage": "images/q26.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q27.",
+        "qImage": "images/q27.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q28.",
+        "qImage": "images/q28.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q29.",
+        "qImage": "images/q29.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q30.",
+        "qImage": "images/q30.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q31.",
+        "qImage": "images/q31.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q32.",
+        "qImage": "images/q32.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q33.",
+        "qImage": "images/q33.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q34.",
+        "qImage": "images/q34.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q35.",
+        "qImage": "images/q35.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q36.",
+        "qImage": "images/q36.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q37.",
+        "qImage": "images/q37.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q38.",
+        "qImage": "images/q38.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q39.",
+        "qImage": "images/q39.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q40.",
+        "qImage": "images/q40.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q41.",
+        "qImage": "images/q41.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q42.",
+        "qImage": "images/q42.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q43.",
+        "qImage": "images/q43.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q44.",
+        "qImage": "images/q44.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q45.",
+        "qImage": "images/q45.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q46.",
+        "qImage": "images/q46.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q47.",
+        "qImage": "images/q47.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q48.",
+        "qImage": "images/q48.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q49.",
+        "qImage": "images/q49.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q50.",
+        "qImage": "images/q50.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "name": "Quantitative Aptitude",
+    "questions": [
+      {
+        "q": "Q51.",
+        "qImage": "images/q51.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q52.",
+        "qImage": "images/q52.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q53.",
+        "qImage": "images/q53.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q54.",
+        "qImage": "images/q54.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q55.",
+        "qImage": "images/q55.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q56.",
+        "qImage": "images/q56.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q57.",
+        "qImage": "images/q57.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q58.",
+        "qImage": "images/q58.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q59.",
+        "qImage": "images/q59.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q60.",
+        "qImage": "images/q60.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q61.",
+        "qImage": "images/q61.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q62.",
+        "qImage": "images/q62.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q63.",
+        "qImage": "images/q63.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q64.",
+        "qImage": "images/q64.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q65.",
+        "qImage": "images/q65.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q66.",
+        "qImage": "images/q66.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q67.",
+        "qImage": "images/q67.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q68.",
+        "qImage": "images/q68.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q69.",
+        "qImage": "images/q69.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q70.",
+        "qImage": "images/q70.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q71.",
+        "qImage": "images/q71.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q72.",
+        "qImage": "images/q72.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q73.",
+        "qImage": "images/q73.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q74.",
+        "qImage": "images/q74.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q75.",
+        "qImage": "images/q75.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "name": "English Comprehension",
+    "questions": [
+      {
+        "q": "Q76.",
+        "qImage": "images/q76.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q77.",
+        "qImage": "images/q77.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q78.",
+        "qImage": "images/q78.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q79.",
+        "qImage": "images/q79.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q80.",
+        "qImage": "images/q80.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q81.",
+        "qImage": "images/q81.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q82.",
+        "qImage": "images/q82.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q83.",
+        "qImage": "images/q83.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q84.",
+        "qImage": "images/q84.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q85.",
+        "qImage": "images/q85.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q86.",
+        "qImage": "images/q86.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q87.",
+        "qImage": "images/q87.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q88.",
+        "qImage": "images/q88.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q89.",
+        "qImage": "images/q89.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q90.",
+        "qImage": "images/q90.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q91.",
+        "qImage": "images/q91.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q92.",
+        "qImage": "images/q92.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q93.",
+        "qImage": "images/q93.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q94.",
+        "qImage": "images/q94.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q95.",
+        "qImage": "images/q95.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q96.",
+        "qImage": "images/q96.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q97.",
+        "qImage": "images/q97.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q98.",
+        "qImage": "images/q98.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q99.",
+        "qImage": "images/q99.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q100.",
+        "qImage": "images/q100.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+];
+    // AUTO_DATA_END
 
     const STORAGE_KEY = "ssc_chsl_mock_state_v1";
 
@@ -467,9 +1547,13 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
         const data = JSON.parse(raw);
-        // Basic check to make sure question counts still match
         if (!data || !Array.isArray(data.userState) || data.userState.length !== examData.length) {
           return null;
+        }
+        for (let i = 0; i < examData.length; i++) {
+          if (!Array.isArray(data.userState[i]) || data.userState[i].length !== examData[i].questions.length) {
+            return null;
+          }
         }
         return data;
       } catch (e) {
@@ -481,7 +1565,6 @@
       localStorage.removeItem(STORAGE_KEY);
     }
 
-    // Check on page load if a saved session exists
     window.addEventListener("DOMContentLoaded", () => {
       const saved = loadSavedProgress();
       if (saved) {
@@ -493,7 +1576,6 @@
       }
     });
 
-    // Save once more right before tab closes or refreshes
     window.addEventListener("beforeunload", saveProgress);
 
     function startExam() {
@@ -564,6 +1646,15 @@
         : "Submit Section & Next";
       document.getElementById("paletteTitle").textContent = examData[currentSec].name;
 
+      if (examData[currentSec].questions.length === 0) {
+        document.getElementById("qNumber").textContent = "No questions in this section";
+        document.getElementById("qText").innerHTML = "Run <code>python3 extract_questions.py</code> to load questions into this section.";
+        document.getElementById("optionsContainer").innerHTML = "";
+        renderPalette();
+        saveProgress();
+        return;
+      }
+
       loadQuestion(0);
       saveProgress();
       startTimer();
@@ -593,6 +1684,7 @@
     }
 
     function loadQuestion(qIndex) {
+      if (examData[currentSec].questions.length === 0) return;
       currentQ = qIndex;
       const state = userState[currentSec][currentQ];
       if (state.status === "not-visited") {
@@ -601,15 +1693,22 @@
 
       const qObj = examData[currentSec].questions[currentQ];
       document.getElementById("qNumber").textContent = `Question No. ${currentQ + 1}`;
-      document.getElementById("qText").textContent = qObj.q;
+
+      const qTextEl = document.getElementById("qText");
+      qTextEl.innerHTML = (qObj.q || "") + (qObj.qImage
+        ? `<img src="${qObj.qImage}" class="q-img" alt="Question figure" />`
+        : "");
 
       const optContainer = document.getElementById("optionsContainer");
       optContainer.innerHTML = qObj.options.map((opt, idx) => {
         const checked = state.selected === idx ? "checked" : "";
+        const optImg = (qObj.optionImages && qObj.optionImages[idx])
+          ? `<img src="${qObj.optionImages[idx]}" class="opt-img" alt="Option ${String.fromCharCode(65 + idx)}" />`
+          : "";
         return `
           <label class="opt-label">
             <input type="radio" name="opt" value="${idx}" ${checked} onchange="selectOption(${idx})" />
-            <span><strong>(${String.fromCharCode(65 + idx)})</strong> ${opt}</span>
+            <span><strong>(${String.fromCharCode(65 + idx)})</strong> ${opt}${optImg}</span>
           </label>
         `;
       }).join("");

@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC CHSL Tier-I Mock Exam</title>
+  <style>
+    :root {
+      --primary: #1a5276;
+      --primary-light: #2980b9;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --answered: #2e7d32;
+      --not-answered: #c62828;
+      --review: #6a1b9a;
+      --not-visited: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Top Bar */
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      gap: 12px;
+    }
+    .header .title { font-size: 16px; display: flex; align-items: center; gap: 10px; }
+    .save-badge {
+      font-size: 11px;
+      font-weight: normal;
+      background: rgba(255,255,255,0.18);
+      padding: 3px 8px;
+      border-radius: 10px;
+      color: #d1fae5;
+    }
+    .timer-box {
+      background: #0f344c;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .timer-box.warning { background: #b71c1c; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.8; } }
+
+    /* Section Tabs */
+    .section-bar {
+      background: #e9ecef;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      padding: 6px 16px 0;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .sec-tab {
+      padding: 8px 16px;
+      background: #d6dbdf;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      font-size: 13px;
+      font-weight: bold;
+      color: #4b5563;
+      cursor: not-allowed;
+      white-space: nowrap;
+    }
+    .sec-tab.active {
+      background: var(--primary-light);
+      color: #fff;
+      border-color: var(--primary-light);
+    }
+    .sec-tab.done {
+      background: #cfd8dc;
+      color: #2e7d32;
+    }
+
+    /* Main Layout */
+    .main { display: flex; flex: 1; overflow: hidden; }
+
+    /* Left Question Area */
+    .question-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+    .q-header {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: bold;
+      background: #fafafa;
+    }
+    .marks-badge { color: var(--answered); font-size: 12px; }
+    .marks-badge span { color: var(--not-answered); margin-left: 8px; }
+
+    .q-body { flex: 1; padding: 24px; overflow-y: auto; font-size: 15px; line-height: 1.6; }
+    .q-text { margin-bottom: 20px; font-weight: 500; white-space: pre-wrap; }
+    .q-img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .opt-img {
+      display: block;
+      max-width: 220px;
+      max-height: 120px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .options { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .opt-label:hover { background: #f0f7ff; }
+    .opt-label input { margin-top: 3px; cursor: pointer; }
+
+    /* Bottom Action Bar */
+    .action-bar {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: #f8f9fa;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-outline { background: #fff; border: 1px solid #9ca3af; color: #374151; }
+    .btn-outline:hover { background: #f3f4f6; }
+    .btn-review { background: var(--review); color: #fff; }
+    .btn-save { background: var(--primary-light); color: #fff; }
+    .btn-submit { background: #2e7d32; color: #fff; }
+    .btn:hover { opacity: 0.92; }
+
+    /* Right Palette Sidebar */
+    .palette-pane {
+      width: 280px;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .legend {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 22px; height: 22px; border-radius: 4px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: bold; color: #fff; flex-shrink: 0;
+    }
+    .dot.not-visited { background: var(--not-visited); color: #333; border: 1px solid #cbd5e1; }
+    .dot.not-answered { background: var(--not-answered); }
+    .dot.answered { background: var(--answered); }
+    .dot.review { background: var(--review); border-radius: 50%; }
+    .dot.answered-review { background: var(--review); border-radius: 50%; position: relative; }
+    .dot.answered-review::after {
+      content: ""; width: 7px; height: 7px; background: #4ade80;
+      border-radius: 50%; position: absolute; bottom: 0; right: 0;
+    }
+
+    .palette-title {
+      padding: 10px 12px;
+      background: var(--primary-light);
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .palette-grid {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .p-btn {
+      height: 36px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--not-visited);
+      color: #1f2937;
+    }
+    .p-btn.current { outline: 2px solid #000; outline-offset: 1px; }
+    .p-btn.not-answered { background: var(--not-answered); color: #fff; border-color: var(--not-answered); }
+    .p-btn.answered { background: var(--answered); color: #fff; border-color: var(--answered); }
+    .p-btn.review { background: var(--review); color: #fff; border-radius: 50%; border-color: var(--review); }
+    .p-btn.answered-review {
+      background: var(--review); color: #fff; border-radius: 50%; border-color: var(--review);
+      box-shadow: inset 0 -4px 0 #4ade80;
+    }
+
+    .submit-box { padding: 14px; margin-top: auto; border-top: 1px solid var(--border); background: #fff; }
+    .submit-box .btn { width: 100%; padding: 10px; font-size: 14px; }
+
+    /* Start & Result Screens */
+    .overlay-screen {
+      position: fixed; inset: 0; background: var(--bg); z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+    }
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      max-width: 780px; width: 100%; padding: 28px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .card h1 { color: var(--primary); margin-bottom: 12px; font-size: 22px; }
+    .card h2 { color: var(--primary); margin: 18px 0 10px; font-size: 17px; }
+    .card ul { margin-left: 20px; line-height: 1.8; font-size: 14px; margin-bottom: 20px; }
+    .hidden { display: none !important; }
+
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: center; }
+    th { background: #e9ecef; font-weight: bold; }
+    td:first-child, th:first-child { text-align: left; }
+    .score-highlight { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+    .stat-box {
+      flex: 1; min-width: 120px; background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 6px; padding: 14px; text-align: center;
+    }
+    .stat-box .val { font-size: 24px; font-weight: bold; color: var(--primary); }
+    .stat-box .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    @media (max-width: 768px) {
+      body { overflow: auto; height: auto; min-height: 100vh; }
+      .main { flex-direction: column; }
+      .palette-pane { width: 100%; border-top: 2px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. INSTRUCTIONS SCREEN -->
+  <div id="startScreen" class="overlay-screen">
+    <div class="card">
+      <h1>SSC CHSL (Tier-I) Online Mock Examination</h1>
+      <p style="font-size:14px; color:#4b5563; margin-bottom:14px;">Please read the instructions carefully before starting the test.</p>
+      <ul>
+        <li>The exam consists of <strong>4 Sections</strong>: General Intelligence, General Awareness, Quantitative Aptitude, and English Comprehension.</li>
+        <li><strong>Sectional Timer:</strong> Each section has a fixed timer of <strong>12 Minutes</strong>. When the timer reaches 00:00, the exam automatically moves to the next section.</li>
+        <li><strong>Autosave Enabled:</strong> Your answers and remaining time are automatically saved in your browser. If you refresh or close the tab, you can resume right where you left off.</li>
+        <li><strong>Marking Scheme:</strong> <strong>+2</strong> marks for each correct answer, <strong>-0.50</strong> marks for each wrong answer, and <strong>0</strong> for unattempted questions.</li>
+      </ul>
+      <div style="margin-bottom:18px;">
+        <label style="font-size:14px; font-weight:bold;">Candidate Name (optional): </label>
+        <input type="text" id="candidateName" placeholder="Enter your name" style="padding:7px 10px; border:1px solid #ccc; border-radius:4px; margin-left:6px; width:220px;" />
+      </div>
+      <div id="resumeBanner" class="hidden" style="background:#eff6ff; border:1px solid #93c5fd; padding:12px; border-radius:6px; margin-bottom:16px; font-size:13px;">
+        <strong>Previous session found!</strong> You can resume your saved exam or start fresh.
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <button class="btn btn-save" onclick="resumeExam()">Resume Saved Exam</button>
+          <button class="btn btn-outline" onclick="clearSavedAndReset()">Start Fresh</button>
+        </div>
+      </div>
+      <button id="startBtn" class="btn btn-save" style="padding:10px 26px; font-size:15px;" onclick="startExam()">I am ready to begin</button>
+    </div>
+  </div>
+
+  <!-- 2. EXAM INTERFACE -->
+  <div class="header">
+    <div class="title">
+      <span>SSC CHSL Tier-I CBT Mock</span>
+      <span class="save-badge" id="saveBadge">Autosave On</span>
+    </div>
+    <div class="timer-box" id="timerBox">Time Left: <span id="timer">12:00</span></div>
+  </div>
+
+  <div class="section-bar" id="sectionTabs"></div>
+
+  <div class="main">
+    <div class="question-pane">
+      <div class="q-header">
+        <span id="qNumber">Question No. 1</span>
+        <span class="marks-badge">Correct: +2.0 <span>Wrong: -0.5</span></span>
+      </div>
+      <div class="q-body">
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsContainer"></div>
+      </div>
+      <div class="action-bar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-review" onclick="markForReview()">Mark for Review & Next</button>
+          <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="prevQuestion()">Previous</button>
+          <button class="btn btn-save" onclick="saveAndNext()">Save & Next</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-pane">
+      <div class="legend">
+        <div class="legend-item"><span class="dot answered">0</span> Answered</div>
+        <div class="legend-item"><span class="dot not-answered">0</span> Not Answered</div>
+        <div class="legend-item"><span class="dot not-visited">0</span> Not Visited</div>
+        <div class="legend-item"><span class="dot review">0</span> Marked for Review</div>
+        <div class="legend-item" style="grid-column:span 2;"><span class="dot answered-review">0</span> Answered & Marked for Review (Evaluated)</div>
+      </div>
+      <div class="palette-title" id="paletteTitle">Section Name</div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <div class="submit-box">
+        <button class="btn btn-submit" id="sectionSubmitBtn" onclick="confirmNextSection()">Submit Section</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. RESULT SCREEN -->
+  <div id="resultScreen" class="overlay-screen hidden">
+    <div class="card">
+      <h1>Exam Result Scorecard</h1>
+      <p id="resultCandidate" style="font-size:14px; color:#4b5563; margin-bottom:10px;"></p>
+
+      <div class="score-highlight">
+        <div class="stat-box"><div class="val" id="resScore">0</div><div class="lbl">Total Score</div></div>
+        <div class="stat-box"><div class="val" id="resCorrect" style="color:#2e7d32;">0</div><div class="lbl">Correct (+2)</div></div>
+        <div class="stat-box"><div class="val" id="resWrong" style="color:#c62828;">0</div><div class="lbl">Wrong (-0.5)</div></div>
+        <div class="stat-box"><div class="val" id="resUnattempted" style="color:#6b7280;">0</div><div class="lbl">Unattempted (0)</div></div>
+      </div>
+
+      <h2>Section-wise Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Total Qs</th>
+            <th>Correct</th>
+            <th>Wrong</th>
+            <th>Unattempted</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="resultTableBody"></tbody>
+      </table>
+
+      <div style="display:flex; gap:10px; margin-top:20px;">
+        <button class="btn btn-save" onclick="retakeExam()">Retake Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECTION_TIME_MINUTES = 12;
+
+    // AUTO_DATA_START
+    const examData = [
+  {
+    "name": "General Intelligence",
+    "questions": [
+      {
+        "q": "Q1.",
+        "qImage": "images/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q2.",
+        "qImage": "images/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q3.",
+        "qImage": "images/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q4.",
+        "qImage": "images/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q5.",
+        "qImage": "images/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q6.",
+        "qImage": "images/q6.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q7.",
+        "qImage": "images/q7.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q8.",
+        "qImage": "images/q8.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q9.",
+        "qImage": "images/q9.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q10.",
+        "qImage": "images/q10.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q11.",
+        "qImage": "images/q11.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q12.",
+        "qImage": "images/q12.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q13.",
+        "qImage": "images/q13.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q14.",
+        "qImage": "images/q14.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q15.",
+        "qImage": "images/q15.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q16.",
+        "qImage": "images/q16.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q17.",
+        "qImage": "images/q17.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q18.",
+        "qImage": "images/q18.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q19.",
+        "qImage": "images/q19.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q20.",
+        "qImage": "images/q20.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q21.",
+        "qImage": "images/q21.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q22.",
+        "qImage": "images/q22.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q23.",
+        "qImage": "images/q23.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q24.",
+        "qImage": "images/q24.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q25.",
+        "qImage": "images/q25.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "name": "General Awareness",
+    "questions": [
+      {
+        "q": "Q26.",
+        "qImage": "images/q26.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q27.",
+        "qImage": "images/q27.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q28.",
+        "qImage": "images/q28.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q29.",
+        "qImage": "images/q29.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q30.",
+        "qImage": "images/q30.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q31.",
+        "qImage": "images/q31.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q32.",
+        "qImage": "images/q32.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q33.",
+        "qImage": "images/q33.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q34.",
+        "qImage": "images/q34.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q35.",
+        "qImage": "images/q35.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q36.",
+        "qImage": "images/q36.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q37.",
+        "qImage": "images/q37.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q38.",
+        "qImage": "images/q38.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q39.",
+        "qImage": "images/q39.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q40.",
+        "qImage": "images/q40.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q41.",
+        "qImage": "images/q41.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q42.",
+        "qImage": "images/q42.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q43.",
+        "qImage": "images/q43.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q44.",
+        "qImage": "images/q44.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q45.",
+        "qImage": "images/q45.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q46.",
+        "qImage": "images/q46.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q47.",
+        "qImage": "images/q47.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q48.",
+        "qImage": "images/q48.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q49.",
+        "qImage": "images/q49.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q50.",
+        "qImage": "images/q50.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "name": "Quantitative Aptitude",
+    "questions": [
+      {
+        "q": "Q51.",
+        "qImage": "images/q51.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q52.",
+        "qImage": "images/q52.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q53.",
+        "qImage": "images/q53.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q54.",
+        "qImage": "images/q54.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q55.",
+        "qImage": "images/q55.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q56.",
+        "qImage": "images/q56.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q57.",
+        "qImage": "images/q57.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q58.",
+        "qImage": "images/q58.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q59.",
+        "qImage": "images/q59.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q60.",
+        "qImage": "images/q60.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q61.",
+        "qImage": "images/q61.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q62.",
+        "qImage": "images/q62.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q63.",
+        "qImage": "images/q63.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q64.",
+        "qImage": "images/q64.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q65.",
+        "qImage": "images/q65.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q66.",
+        "qImage": "images/q66.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q67.",
+        "qImage": "images/q67.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q68.",
+        "qImage": "images/q68.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q69.",
+        "qImage": "images/q69.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q70.",
+        "qImage": "images/q70.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q71.",
+        "qImage": "images/q71.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q72.",
+        "qImage": "images/q72.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q73.",
+        "qImage": "images/q73.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q74.",
+        "qImage": "images/q74.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q75.",
+        "qImage": "images/q75.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "name": "English Comprehension",
+    "questions": [
+      {
+        "q": "Q76.",
+        "qImage": "images/q76.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q77.",
+        "qImage": "images/q77.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q78.",
+        "qImage": "images/q78.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q79.",
+        "qImage": "images/q79.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q80.",
+        "qImage": "images/q80.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q81.",
+        "qImage": "images/q81.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q82.",
+        "qImage": "images/q82.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q83.",
+        "qImage": "images/q83.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q84.",
+        "qImage": "images/q84.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q85.",
+        "qImage": "images/q85.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q86.",
+        "qImage": "images/q86.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q87.",
+        "qImage": "images/q87.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q88.",
+        "qImage": "images/q88.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q89.",
+        "qImage": "images/q89.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q90.",
+        "qImage": "images/q90.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q91.",
+        "qImage": "images/q91.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q92.",
+        "qImage": "images/q92.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q93.",
+        "qImage": "images/q93.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q94.",
+        "qImage": "images/q94.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q95.",
+        "qImage": "images/q95.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q96.",
+        "qImage": "images/q96.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q97.",
+        "qImage": "images/q97.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q98.",
+        "qImage": "images/q98.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q99.",
+        "qImage": "images/q99.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Q100.",
+        "qImage": "images/q100.png",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+];
+    // AUTO_DATA_END
+
+    const STORAGE_KEY = "ssc_chsl_mock_state_v1";
+
+    let currentSec = 0;
+    let currentQ = 0;
+    let timeLeft = SECTION_TIME_MINUTES * 60;
+    let timerInterval = null;
+    let examStarted = false;
+    let examFinished = false;
+    let candidateName = "";
+
+    let userState = createEmptyState();
+
+    function createEmptyState() {
+      return examData.map(sec =>
+        sec.questions.map(() => ({ selected: null, status: "not-visited" }))
+      );
+    }
+
+    // ---- AUTOSAVE HELPERS ----
+    function saveProgress() {
+      if (!examStarted || examFinished) return;
+      const payload = {
+        currentSec,
+        currentQ,
+        timeLeft,
+        candidateName,
+        userState,
+        savedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        const badge = document.getElementById("saveBadge");
+        if (badge) badge.textContent = "Saved ✓";
+      } catch (e) {
+        console.warn("Autosave failed:", e);
+      }
+    }
+
+    function loadSavedProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || !Array.isArray(data.userState) || data.userState.length !== examData.length) {
+          return null;
+        }
+        for (let i = 0; i < examData.length; i++) {
+          if (!Array.isArray(data.userState[i]) || data.userState[i].length !== examData[i].questions.length) {
+            return null;
+          }
+        }
+        return data;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSavedProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = loadSavedProgress();
+      if (saved) {
+        document.getElementById("resumeBanner").classList.remove("hidden");
+        document.getElementById("startBtn").classList.add("hidden");
+        if (saved.candidateName) {
+          document.getElementById("candidateName").value = saved.candidateName;
+        }
+      }
+    });
+
+    window.addEventListener("beforeunload", saveProgress);
+
+    function startExam() {
+      candidateName = document.getElementById("candidateName").value.trim();
+      userState = createEmptyState();
+      examStarted = true;
+      examFinished = false;
+      document.getElementById("startScreen").classList.add("hidden");
+      renderSectionTabs();
+      loadSection(0);
+    }
+
+    function resumeExam() {
+      const saved = loadSavedProgress();
+      if (!saved) return startExam();
+      currentSec = saved.currentSec || 0;
+      currentQ = saved.currentQ || 0;
+      timeLeft = typeof saved.timeLeft === "number" ? saved.timeLeft : SECTION_TIME_MINUTES * 60;
+      candidateName = document.getElementById("candidateName").value.trim() || saved.candidateName || "";
+      userState = saved.userState;
+      examStarted = true;
+      examFinished = false;
+
+      document.getElementById("startScreen").classList.add("hidden");
+      renderSectionTabs();
+
+      const isLast = currentSec === examData.length - 1;
+      document.getElementById("sectionSubmitBtn").textContent = isLast
+        ? "Submit Final Exam"
+        : "Submit Section & Next";
+      document.getElementById("paletteTitle").textContent = examData[currentSec].name;
+
+      loadQuestion(currentQ);
+      startTimer();
+    }
+
+    function clearSavedAndReset() {
+      clearSavedProgress();
+      document.getElementById("resumeBanner").classList.add("hidden");
+      document.getElementById("startBtn").classList.remove("hidden");
+    }
+
+    function retakeExam() {
+      clearSavedProgress();
+      location.reload();
+    }
+
+    // ---- EXAM LOGIC ----
+    function renderSectionTabs() {
+      const container = document.getElementById("sectionTabs");
+      container.innerHTML = examData.map((sec, i) => {
+        let cls = "sec-tab";
+        if (i === currentSec) cls += " active";
+        else if (i < currentSec) cls += " done";
+        return `<div class="${cls}">${sec.name}</div>`;
+      }).join("");
+    }
+
+    function loadSection(secIndex) {
+      currentSec = secIndex;
+      currentQ = 0;
+      timeLeft = SECTION_TIME_MINUTES * 60;
+      renderSectionTabs();
+
+      const isLast = currentSec === examData.length - 1;
+      document.getElementById("sectionSubmitBtn").textContent = isLast
+        ? "Submit Final Exam"
+        : "Submit Section & Next";
+      document.getElementById("paletteTitle").textContent = examData[currentSec].name;
+
+      if (examData[currentSec].questions.length === 0) {
+        document.getElementById("qNumber").textContent = "No questions in this section";
+        document.getElementById("qText").innerHTML = "Run <code>python3 extract_questions.py</code> to load questions into this section.";
+        document.getElementById("optionsContainer").innerHTML = "";
+        renderPalette();
+        saveProgress();
+        return;
+      }
+
+      loadQuestion(0);
+      saveProgress();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        saveProgress();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          advanceSection();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
+      document.getElementById("timer").textContent = `${m}:${s}`;
+      const box = document.getElementById("timerBox");
+      if (timeLeft <= 60) box.classList.add("warning");
+      else box.classList.remove("warning");
+    }
+
+    function loadQuestion(qIndex) {
+      if (examData[currentSec].questions.length === 0) return;
+      currentQ = qIndex;
+      const state = userState[currentSec][currentQ];
+      if (state.status === "not-visited") {
+        state.status = "not-answered";
+      }
+
+      const qObj = examData[currentSec].questions[currentQ];
+      document.getElementById("qNumber").textContent = `Question No. ${currentQ + 1}`;
+
+      const qTextEl = document.getElementById("qText");
+      qTextEl.innerHTML = (qObj.q || "") + (qObj.qImage
+        ? `<img src="${qObj.qImage}" class="q-img" alt="Question figure" />`
+        : "");
+
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = qObj.options.map((opt, idx) => {
+        const checked = state.selected === idx ? "checked" : "";
+        const optImg = (qObj.optionImages && qObj.optionImages[idx])
+          ? `<img src="${qObj.optionImages[idx]}" class="opt-img" alt="Option ${String.fromCharCode(65 + idx)}" />`
+          : "";
+        return `
+          <label class="opt-label">
+            <input type="radio" name="opt" value="${idx}" ${checked} onchange="selectOption(${idx})" />
+            <span><strong>(${String.fromCharCode(65 + idx)})</strong> ${opt}${optImg}</span>
+          </label>
+        `;
+      }).join("");
+
+      renderPalette();
+      saveProgress();
+    }
+
+    function selectOption(idx) {
+      userState[currentSec][currentQ].selected = idx;
+      saveProgress();
+    }
+
+    function clearResponse() {
+      userState[currentSec][currentQ].selected = null;
+      userState[currentSec][currentQ].status = "not-answered";
+      loadQuestion(currentQ);
+    }
+
+    function saveAndNext() {
+      const state = userState[currentSec][currentQ];
+      state.status = state.selected !== null ? "answered" : "not-answered";
+      saveProgress();
+      if (currentQ < examData[currentSec].questions.length - 1) {
+        loadQuestion(currentQ + 1);
+      } else {
+        renderPalette();
+      }
+    }
+
+    function markForReview() {
+      const state = userState[currentSec][currentQ];
+      state.status = state.selected !== null ? "answered-review" : "review";
+      saveProgress();
+      if (currentQ < examData[currentSec].questions.length - 1) {
+        loadQuestion(currentQ + 1);
+      } else {
+        renderPalette();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) loadQuestion(currentQ - 1);
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      const states = userState[currentSec];
+      grid.innerHTML = states.map((st, idx) => {
+        const cur = idx === currentQ ? "current" : "";
+        return `<button class="p-btn ${st.status} ${cur}" onclick="loadQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
+
+      const counts = { "answered": 0, "not-answered": 0, "not-visited": 0, "review": 0, "answered-review": 0 };
+      states.forEach(s => counts[s.status]++);
+      document.querySelector(".dot.answered").textContent = counts["answered"];
+      document.querySelector(".dot.not-answered").textContent = counts["not-answered"];
+      document.querySelector(".dot.not-visited").textContent = counts["not-visited"];
+      document.querySelector(".dot.review").textContent = counts["review"];
+      document.querySelector(".dot.answered-review").textContent = counts["answered-review"];
+    }
+
+    function confirmNextSection() {
+      const isLast = currentSec === examData.length - 1;
+      const msg = isLast
+        ? "Are you sure you want to submit the entire exam and view your result?"
+        : "Are you sure you want to submit this section and move to the next one? You cannot return to it.";
+      if (confirm(msg)) {
+        clearInterval(timerInterval);
+        advanceSection();
+      }
+    }
+
+    function advanceSection() {
+      if (currentSec < examData.length - 1) {
+        loadSection(currentSec + 1);
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      examFinished = true;
+      clearSavedProgress();
+      document.getElementById("resultScreen").classList.remove("hidden");
+      const name = candidateName || "Candidate";
+      document.getElementById("resultCandidate").textContent = `Candidate: ${name}`;
+
+      let totalCorrect = 0, totalWrong = 0, totalUnattempted = 0, totalMax = 0;
+      const tbody = document.getElementById("resultTableBody");
+      tbody.innerHTML = "";
+
+      examData.forEach((sec, sIdx) => {
+        let c = 0, w = 0, u = 0;
+        sec.questions.forEach((q, qIdx) => {
+          const sel = userState[sIdx][qIdx].selected;
+          if (sel === null) u++;
+          else if (sel === q.answer) c++;
+          else w++;
+        });
+        const secScore = (c * 2) - (w * 0.5);
+        totalCorrect += c;
+        totalWrong += w;
+        totalUnattempted += u;
+        totalMax += sec.questions.length * 2;
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${sec.name}</td>
+            <td>${sec.questions.length}</td>
+            <td style="color:#2e7d32; font-weight:bold;">${c}</td>
+            <td style="color:#c62828; font-weight:bold;">${w}</td>
+            <td>${u}</td>
+            <td style="font-weight:bold;">${secScore.toFixed(2)} / ${sec.questions.length * 2}</td>
+          </tr>
+        `;
+      });
+
+      const finalScore = (totalCorrect * 2) - (totalWrong * 0.5);
+      document.getElementById("resScore").textContent = `${finalScore.toFixed(2)} / ${totalMax}`;
+      document.getElementById("resCorrect").textContent = totalCorrect;
+      document.getElementById("resWrong").textContent = totalWrong;
+      document.getElementById("resUnattempted").textContent = totalUnattempted;
+    }
+  </script>
+</body>
+</html>
